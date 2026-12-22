@@ -6,7 +6,7 @@ Aplikasi Backend REST API untuk mengelola **Data Siswa** (Create, Read, Update, 
 ```text
 backend-fachri-ujk/
 ├── database/
-│   └── schema.sql          # DDL, Stored Procedure, Function, Trigger, & Seed Data
+│   └── databaseSQL.sql     # DDL, Stored Procedure, Function, Trigger, & Seed Data
 ├── src/
 │   ├── config/
 │   │   └── database.js     # Pool koneksi MySQL
@@ -25,7 +25,7 @@ backend-fachri-ujk/
 
 ## Persiapan Database MySQL
 1. Pastikan MySQL server sudah berjalan.
-2. Jalankan file `database/schema.sql` pada MySQL (melalui MySQL CLI, phpMyAdmin, atau MySQL Workbench) untuk membuat database `db_sekolah`, tabel `siswa`, tabel `log_aktivitas_siswa`, stored procedure, function, trigger, serta data awal.
+2. Jalankan file `database/databaseSQL.sql` pada MySQL (melalui MySQL CLI, phpMyAdmin, atau MySQL Workbench) untuk membuat database `db_sekolah`, tabel `siswa`, tabel `log_aktivitas_siswa`, stored procedure, function, trigger, serta data awal.
 
 ## Instalasi & Menjalankan Server
 ```bash
