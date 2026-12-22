@@ -1,14 +1,9 @@
--- ============================================================
--- Skema Database: Data Siswa (UJK BBPVP - Node.js & React)
--- ============================================================
-
 CREATE DATABASE IF NOT EXISTS db_sekolah
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
 USE db_sekolah;
 
--- 1. Tabel Utama: siswa
 CREATE TABLE IF NOT EXISTS siswa (
   kode_siswa VARCHAR(20) NOT NULL,
   nama_siswa VARCHAR(100) NOT NULL,
@@ -20,7 +15,6 @@ CREATE TABLE IF NOT EXISTS siswa (
   PRIMARY KEY (kode_siswa)
 ) ENGINE=InnoDB;
 
--- 2. Tabel Pendukung: log_aktivitas_siswa (untuk operasi relasional & trigger)
 CREATE TABLE IF NOT EXISTS log_aktivitas_siswa (
   id_log INT AUTO_INCREMENT PRIMARY KEY,
   kode_siswa VARCHAR(20) NOT NULL,
@@ -29,7 +23,6 @@ CREATE TABLE IF NOT EXISTS log_aktivitas_siswa (
   waktu_aksi TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- 3. Stored Procedure: mengambil seluruh data siswa
 DROP PROCEDURE IF EXISTS sp_get_all_siswa;
 DELIMITER //
 CREATE PROCEDURE sp_get_all_siswa()
@@ -47,7 +40,6 @@ BEGIN
 END //
 DELIMITER ;
 
--- 4. Stored Function: menghitung jumlah siswa per jurusan
 DROP FUNCTION IF EXISTS fn_jumlah_siswa_jurusan;
 DELIMITER //
 CREATE FUNCTION fn_jumlah_siswa_jurusan(p_jurusan VARCHAR(100))
@@ -63,7 +55,6 @@ BEGIN
 END //
 DELIMITER ;
 
--- 5. Trigger: mencatat otomatis ke log_aktivitas_siswa setelah INSERT siswa
 DROP TRIGGER IF EXISTS trg_after_insert_siswa;
 DELIMITER //
 CREATE TRIGGER trg_after_insert_siswa
@@ -79,7 +70,6 @@ BEGIN
 END //
 DELIMITER ;
 
--- 6. Contoh Transaksi (COMMIT / ROLLBACK) & Data Awal (Seed)
 START TRANSACTION;
 
 INSERT INTO siswa (kode_siswa, nama_siswa, alamat_siswa, tgl_siswa, jurusan_siswa)
