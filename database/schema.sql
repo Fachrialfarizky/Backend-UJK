@@ -74,10 +74,11 @@ START TRANSACTION;
 
 INSERT INTO siswa (kode_siswa, nama_siswa, alamat_siswa, tgl_siswa, jurusan_siswa)
 VALUES
-  ('SIS001', 'Ahmad Fauzi', 'Jl. Merdeka No. 10, Bandung', '2006-05-14', 'Rekayasa Perangkat Lunak'),
+  ('SIS001', 'Ahmad Fauzi', 'Jl. Merdeka No. 10, Bandung', '2006-05-14', 'Pengembangan Web'),
   ('SIS002', 'Siti Nurhaliza', 'Jl. Sudirman No. 25, Jakarta', '2006-08-22', 'Teknik Komputer dan Jaringan'),
-  ('SIS003', 'Budi Santoso', 'Jl. Diponegoro No. 5, Surabaya', '2005-11-03', 'Multimedia')
+  ('SIS003', 'Budi Santoso', 'Jl. Diponegoro No. 5, Surabaya', '2005-11-03', 'Bahasa Jepang')
 ON DUPLICATE KEY UPDATE
-  nama_siswa = VALUES(nama_siswa);
+  nama_siswa = VALUES(nama_siswa),
+  jurusan_siswa = VALUES(jurusan_siswa);
 
 COMMIT;
